@@ -1,7 +1,7 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm } from "node:fs/promises";
 
-const output = new URL('../dist/', import.meta.url);
+const output = new URL("../dist/", import.meta.url);
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-await cp(new URL('../public/', import.meta.url), output, { recursive: true });
-console.log('Published files prepared in dist/');
+await cp(new URL("../public/", import.meta.url), output, { recursive: true });
+console.log("Published files prepared in dist/");
