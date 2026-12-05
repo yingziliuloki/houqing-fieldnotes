@@ -2,6 +2,10 @@
 
 这是一份纯静态网站。Pages 托管 `dist/` 里的网页、模块、样式和插画，访问者的作答由浏览器保存。选择 Free 计划即可练习发布，使用平台分配的 `pages.dev` 地址即可。Free 计划的 Git 构建额度为每月 500 次、并发 1 次。[Pages 平台额度](https://developers.cloudflare.com/pages/platform/limits/)
 
+## 本次发布记录
+
+2026 年 12 月 5 日已通过 Wrangler 4.171.0 在 Cloudflare Pages 创建并发布项目 `houqing-fieldnotes`。生产分支为 `main`，首次上线对应源码提交 `616809a`，部署编号前缀为 `749612cc`。线上更新请沿用此项目名。正式首页已返回 HTTP 200，并通过三个情境的完整作答、刷新续答、结果复盘及导出验证。[打开正式网站](https://houqing-fieldnotes.pages.dev/)
+
 ## 路线一 · 用发布包上线
 
 适合第一次体验。交付包位于 `release/houqing-pages.zip`，解压后的第一层就能看到 `index.html`。在控制台可以直接使用这个 ZIP。
@@ -28,21 +32,23 @@ python -m zipfile -l release/houqing-pages.zip
 
 ## 路线二 · 在终端发布同一份产物
 
-适合学习 CLI。先安装含 npm/npx 的 Node.js，再在项目根目录运行。只有部署工具需要联网下载；浏览器中的应用没有 npm 依赖。若本机使用 pnpm，可将每一条 `npx wrangler@4` 换成 `pnpm dlx wrangler@4`。
+适合学习 CLI。先安装含 npm/npx 的 Node.js，再在项目根目录运行。只有部署工具需要联网下载；浏览器中的应用没有 npm 依赖。若本机使用 pnpm，可将每一条 `npx wrangler@4.171.0` 换成 `pnpm dlx wrangler@4.171.0`。
 
 ```powershell
 node --test
 node scripts/build.mjs
-npx wrangler@4 login
-npx wrangler@4 whoami
+npx wrangler@4.171.0 login --scopes account:read user:read pages:write
+npx wrangler@4.171.0 whoami
 ```
 
 在浏览器确认授权并回到终端，核对登录账户。**仅首次创建 Direct Upload 项目**时执行下面的创建命令。如果已在控制台创建项目，直接用已有项目名执行发布命令。将示例名替换为实际可用的项目名。
 
 ```powershell
-npx wrangler@4 pages project create houqing-fieldnotes --production-branch main
-npx wrangler@4 pages deploy dist --project-name houqing-fieldnotes --branch main
+npx wrangler@4.171.0 pages project create houqing-fieldnotes --production-branch main --force
+npx wrangler@4.171.0 pages deploy dist --project-name houqing-fieldnotes --branch main
 ```
+
+本次实测的 Wrangler 4.171.0 在首次创建时默认会尝试转入 Workers 工作流。这里的 `--force` 让创建命令直接建立 Pages 项目。已有项目使用上面的 `pages deploy` 命令即可。
 
 日后更新只需测试、构建、再执行最后一条命令。将 `--branch main` 改为 `--branch review` 可先创建预览，验收后用相同的 `dist` 发布到 `main`。凭据由本机 Wrangler 管理。[Pages Direct Upload 与 CLI](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
